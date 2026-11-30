@@ -138,6 +138,50 @@ sendButton.addEventListener("click", async function () {
   sendButton.disabled = false;
   sendButton.textContent = "Send into the universe ↗";
 });
+
+  async function loadThoughts() {
+  const thoughtsList = document.getElementById("thoughts-list");
+
+  const { data, error } = await thoughtDB
+    .from("thoughts")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    thoughtsList.innerHTML = "<p>Couldn't retrieve thoughts just now.</p>";
+    console.error(error);
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    thoughtsList.innerHTML = "<p class='feed-placeholder'>It's a little quiet out here. For now.</p>";
+    return;
+  }
+
+  thoughtsList.innerHTML = "";
+
+  data.forEach((thought) => {
+    const card = document.createElement("article");
+    card.className = "thought-card";
+
+    const nickname = document.createElement("h3");
+    nickname.textContent = thought.nickname;
+
+    const content = document.createElement("p");
+    content.textContent = thought.content;
+
+    const date = document.createElement("small");
+    date.textContent = new Date(thought.created_at).toLocaleString();
+
+    card.appendChild(nickname);
+    card.appendChild(content);
+    card.appendChild(date);
+
+    thoughtsList.appendChild(card);
+  });
+}
+
+loadThoughts();
 </script>
 
 </body>
