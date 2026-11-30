@@ -914,3 +914,34 @@ nav {
 .mail-club-invite a:hover {
   opacity: 1;
 }
+.currently-reading {
+  margin: 100px auto 60px;
+  text-align: center;
+}
+
+.reading-label {
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  opacity: 0.55;
+  margin-bottom: 25px;
+}
+
+.currently-reading img {
+  display: block;
+  width: 100px;
+  max-width: 100px;
+  height: auto;
+  margin: 0 auto 14px;
+  opacity: 0.9;
+}
+
+.reading-title {
+  font-size: 0.8rem;
+  margin: 0;
+}
+
+.reading-author {
+  font-size: 0.7rem;
+  opacity: 0.55;
+  margin-top: 5px;
+}
