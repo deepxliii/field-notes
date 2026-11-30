@@ -142,30 +142,144 @@ sendButton.addEventListener("click", async function () {
   async function loadThoughts() {
   const thoughtsList = document.getElementById("thoughts-list");
 
-  const { data, error } = await thoughtDB
+  const { data: thoughts, error: thoughtError } = await thoughtDB
     .from("thoughts")
     .select("*")
     .order("created_at", { ascending: false });
 
-  if (error) {
-    thoughtsList.innerHTML = "<p>Couldn't retrieve thoughts just now.</p>";
-    console.error(error);
+  if (thoughtError) {
+    thoughtsList.textContent = "Couldn't retrieve thoughts just now.";
+    console.error(thoughtError);
     return;
   }
 
-  if (!data || data.length === 0) {
-    thoughtsList.innerHTML = "<p class='feed-placeholder'>It's a little quiet out here. For now.</p>";
-    return;
+  const { data: replies, error: replyError } = await thoughtDB
+    .from("replies")
+    .select("*")
+    .order("created_at", { ascending: true });
+
+  if (replyError) {
+    console.error(replyError);
   }
 
   thoughtsList.innerHTML = "";
 
-  data.forEach((thought) => {
+  if (!thoughts || thoughts.length === 0) {
+    thoughtsList.innerHTML =
+      "<p class='feed-placeholder'>It's a little quiet out here. For now.</p>";
+    return;
+  }
+
+  const allReplies = replies || [];
+
+  function renderReply(reply, container, thoughtId) {
+    const replyBox = document.createElement("div");
+    replyBox.className = "thread-reply";
+
+    const name = document.createElement("strong");
+    name.textContent = reply.nickname;
+
+    const text = document.createElement("p");
+    text.textContent = reply.content;
+
+    const date = document.createElement("small");
+    date.textContent = new Date(reply.created_at).toLocaleString();
+
+    const replyButton = document.createElement("button");
+    replyButton.className = "thread-reply-button";
+    replyButton.textContent = "Reply";
+
+    replyBox.appendChild(name);
+    replyBox.appendChild(text);
+    replyBox.appendChild(date);
+    replyBox.appendChild(replyButton);
+
+    const childContainer = document.createElement("div");
+    childContainer.className = "nested-replies";
+    replyBox.appendChild(childContainer);
+
+    const childReplies = allReplies.filter(
+      r => r.parent_reply_id === reply.id
+    );
+
+    childReplies.forEach(child => {
+      renderReply(child, childContainer, thoughtId);
+    });
+
+    replyButton.addEventListener("click", () => {
+      if (replyBox.querySelector(".reply-form")) return;
+
+      createReplyForm(
+        replyBox,
+        thoughtId,
+        reply.id
+      );
+    });
+
+    container.appendChild(replyBox);
+  }
+
+  function createReplyForm(container, thoughtId, parentReplyId = null) {
+    const form = document.createElement("div");
+    form.className = "reply-form";
+
+    const nicknameInput = document.createElement("input");
+    nicknameInput.placeholder = "Your nickname";
+    nicknameInput.maxLength = 30;
+
+    const replyInput = document.createElement("textarea");
+    replyInput.placeholder = "Add to the conversation...";
+    replyInput.rows = 3;
+    replyInput.maxLength = 1500;
+
+    const sendReply = document.createElement("button");
+    sendReply.textContent = "Leave reply";
+
+    sendReply.addEventListener("click", async () => {
+      const nickname = nicknameInput.value.trim();
+      const content = replyInput.value.trim();
+
+      if (!nickname || !content) {
+        alert("Add a nickname and a reply first.");
+        return;
+      }
+
+      sendReply.disabled = true;
+      sendReply.textContent = "Sending...";
+
+      const { error } = await thoughtDB
+        .from("replies")
+        .insert([{
+          thought_id: thoughtId,
+          parent_reply_id: parentReplyId,
+          nickname,
+          content
+        }]);
+
+      if (error) {
+        console.error(error);
+        alert("Couldn't send your reply. Try again.");
+        sendReply.disabled = false;
+        sendReply.textContent = "Leave reply";
+        return;
+      }
+
+      await loadThoughts();
+    });
+
+    form.appendChild(nicknameInput);
+    form.appendChild(replyInput);
+    form.appendChild(sendReply);
+
+    container.appendChild(form);
+  }
+
+  thoughts.forEach(thought => {
     const card = document.createElement("article");
     card.className = "thought-card";
 
-    const nickname = document.createElement("h3");
-    nickname.textContent = thought.nickname;
+    const name = document.createElement("h3");
+    name.textContent = thought.nickname;
 
     const content = document.createElement("p");
     content.textContent = thought.content;
@@ -173,14 +287,37 @@ sendButton.addEventListener("click", async function () {
     const date = document.createElement("small");
     date.textContent = new Date(thought.created_at).toLocaleString();
 
-    card.appendChild(nickname);
+    const replyButton = document.createElement("button");
+    replyButton.className = "thread-reply-button";
+    replyButton.textContent = "Join the conversation ↗";
+
+    const repliesContainer = document.createElement("div");
+    repliesContainer.className = "thread-replies";
+
+    const rootReplies = allReplies.filter(
+      r => r.thought_id === thought.id && r.parent_reply_id === null
+    );
+
+    rootReplies.forEach(reply => {
+      renderReply(reply, repliesContainer, thought.id);
+    });
+
+    replyButton.addEventListener("click", () => {
+      if (card.querySelector(".reply-form")) return;
+
+      createReplyForm(card, thought.id);
+    });
+
+    card.appendChild(name);
     card.appendChild(content);
     card.appendChild(date);
+    card.appendChild(replyButton);
+    card.appendChild(repliesContainer);
 
     thoughtsList.appendChild(card);
   });
 }
-
+  
 loadThoughts();
 </script>
 
