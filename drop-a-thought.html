@@ -98,6 +98,44 @@
       wordCount.style.color = "";
     }
   });
+  const sendButton = document.getElementById("thought-button");
+
+sendButton.addEventListener("click", async function () {
+  const nickname = document.getElementById("nickname").value.trim();
+  const content = thoughtBox.value.trim();
+
+  if (!nickname || !content) {
+    alert("Give yourself a nickname and leave a thought first.");
+    return;
+  }
+
+  const words = content.split(/\s+/).filter(Boolean);
+
+  if (words.length > 200) {
+    alert("Your thought is a little too long. Keep it under 200 words.");
+    return;
+  }
+
+  sendButton.disabled = true;
+  sendButton.textContent = "Sending...";
+
+  const { error } = await thoughtDB
+    .from("thoughts")
+    .insert([{ nickname, content }]);
+
+  if (error) {
+    alert("Something went wrong sending your thought. Try again.");
+    console.error(error);
+  } else {
+    alert("Your thought has made it into the universe.");
+    document.getElementById("nickname").value = "";
+    thoughtBox.value = "";
+    wordCount.textContent = "0 / 200 words";
+  }
+
+  sendButton.disabled = false;
+  sendButton.textContent = "Send into the universe ↗";
+});
 </script>
 
 </body>
