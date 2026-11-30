@@ -288,7 +288,7 @@ wordCount.textContent = "0 / 200 words";
     container.appendChild(form);
   }
 
-  thoughts.forEach(thought => {
+  thoughts.forEach(async thought => {
     const card = document.createElement("article");
     card.className = "thought-card";
 
@@ -327,7 +327,34 @@ wordCount.textContent = "0 / 200 words";
     card.appendChild(date);
     card.appendChild(replyButton);
     card.appendChild(repliesContainer);
+const deleteButton = document.createElement("button");
+deleteButton.textContent = "delete my thought ✕";
+deleteButton.className = "delete-thought";
 
+if (thought.user_id) {
+  const { data: { session } } = await thoughtDB.auth.getSession();
+
+  if (session && session.user.id === thought.user_id) {
+    deleteButton.addEventListener("click", async () => {
+      if (!confirm("Are you sure you want to send this thought into oblivion?")) return;
+
+      const { error } = await thoughtDB
+        .from("thoughts")
+        .delete()
+        .eq("id", thought.id)
+        .eq("user_id", session.user.id);
+
+      if (error) {
+        alert("Couldn't delete that thought.");
+        console.error(error);
+      } else {
+        await loadThoughts();
+      }
+    });
+
+    card.appendChild(deleteButton);
+  }
+}
     thoughtsList.appendChild(card);
   });
 }
