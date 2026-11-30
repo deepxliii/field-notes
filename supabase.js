@@ -7,3 +7,20 @@ const thoughtDB = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
+// Anonymous identity for thought ownership
+async function getAnonymousUser() {
+  const { data: { session } } = await thoughtDB.auth.getSession();
+
+  if (session) {
+    return session.user;
+  }
+
+  const { data, error } = await thoughtDB.auth.signInAnonymously();
+
+  if (error) {
+    console.error("Anonymous sign-in failed:", error);
+    return null;
+  }
+
+  return data.user;
+}
