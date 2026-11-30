@@ -89,6 +89,26 @@
 <script src="supabase.js"></script>
 
 <script>
+  let user = null;
+
+async function getAnonymousUser() {
+  const { data: { session } } = await thoughtDB.auth.getSession();
+
+  if (session) {
+    user = session.user;
+    return user;
+  }
+
+  const { data, error } = await thoughtDB.auth.signInAnonymously();
+
+  if (error) {
+    console.error("Anonymous sign-in failed:", error);
+    return null;
+  }
+
+  user = data.user;
+  return user;
+}
   const thoughtBox = document.getElementById("thought");
   const wordCount = document.getElementById("word-count");
 
