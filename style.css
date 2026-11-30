@@ -947,86 +947,16 @@ nav {
 }
 /* Digital Mail Club scattered pixel decorations */
 
-.mail-page {
-  position: relative;
-}
-
 .mail-doodles {
-  position: relative;
-  height: 0;
-  overflow: visible;
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 50px;
+  padding-bottom: 10px;
 }
 
-.doodle {
-  position: absolute;
-  width: 75px;
-  height: auto;
-  object-fit: contain;
-  z-index: 0;
-  opacity: 0.85;
-}
-
-.doodle-1 {
-  top: 100px;
-  left: -100px;
-  width: 85px;
-  transform: rotate(-12deg);
-}
-
-.doodle-2 {
-  top: 230px;
-  right: -110px;
-  width: 90px;
-  transform: rotate(10deg);
-}
-
-.doodle-3 {
-  top: 400px;
-  left: -95px;
-  width: 75px;
-  transform: rotate(8deg);
-}
-
-.doodle-4 {
-  top: 550px;
-  right: -90px;
-  width: 80px;
-  transform: rotate(-10deg);
-}
-
-.doodle-5 {
-  top: 700px;
-  left: -110px;
-  width: 65px;
-  transform: rotate(-15deg);
-}
-
-.doodle-6 {
-  top: 850px;
-  right: -105px;
-  width: 85px;
-  transform: rotate(12deg);
-}
-
-@media (max-width: 850px) {
-  .doodle-1 { left: 5px; top: 80px; width: 55px; }
-  .doodle-2 { right: 5px; top: 220px; width: 60px; }
-  .doodle-3 { left: 0px; top: 430px; width: 50px; }
-  .doodle-4 { right: 0px; top: 600px; width: 55px; }
-  .doodle-5 { left: 5px; top: 780px; width: 45px; }
-  .doodle-6 { right: 5px; top: 950px; width: 55px; }
-}
-.mail-illustration {
-  width: 90px;
-  max-width: 100%;
-  height: auto;
-  display: block;
-  margin: 20px auto 35px;
-}
 .mail-doodle {
-  width: 110px;
+  width: 90px;
+  max-width: 90px;
   height: auto;
-  opacity: 0.75;
-  display: block;
-  margin: 40px 20px 20px auto;
+  opacity: 0.7;
 }
