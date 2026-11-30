@@ -571,3 +571,34 @@ nav {
     padding: 35px 5px;
   }
 }
+/* ===== THOUGHT CARDS ===== */
+
+.thought-card {
+  padding: 30px 0;
+  border-bottom: 1px solid rgba(180, 170, 210, 0.16);
+}
+
+.thought-card h3 {
+  font-size: 17px;
+  font-weight: normal;
+  margin-bottom: 16px;
+  color: #c5b5e8;
+}
+
+.thought-card p {
+  font-size: 16px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.thought-card small {
+  display: block;
+  margin-top: 20px;
+  font-size: 12px;
+  opacity: 0.45;
+}
+
+#thoughts-list {
+  margin-top: 35px;
+}
