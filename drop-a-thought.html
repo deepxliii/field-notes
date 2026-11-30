@@ -125,9 +125,16 @@ sendButton.addEventListener("click", async function () {
   sendButton.disabled = true;
   sendButton.textContent = "Sending...";
 
-  const { error } = await thoughtDB
-    .from("thoughts")
-    .insert([{ nickname, content }]);
+  const user = await getAnonymousUser();
+
+if (!user) {
+  alert("Couldn't establish your anonymous identity. Please try again.");
+  return;
+}
+
+const { error } = await thoughtDB
+  .from("thoughts")
+  .insert([{ nickname, content, user_id: user.id }]);
 
   if (error) {
     alert("Something went wrong sending your thought. Try again.");
