@@ -65,6 +65,10 @@
 
     </section>
 
+    <div id="thought-success" class="thought-success" hidden>
+  <p>your tiny contribution to the collective existential crisis has been recorded.</p>
+  <button id="dismiss-success">back to the cosmos ✦</button>
+</div>
     <section class="thought-feed">
 
   <div class="feed-heading">
@@ -129,10 +133,13 @@ sendButton.addEventListener("click", async function () {
     alert("Something went wrong sending your thought. Try again.");
     console.error(error);
   } else {
-    alert("Your thought has made it into the universe.");
-    document.getElementById("nickname").value = "";
-    thoughtBox.value = "";
-    wordCount.textContent = "0 / 200 words";
+    const successNote = document.getElementById("thought-success");
+successNote.hidden = false;
+successNote.classList.add("show");
+
+document.getElementById("nickname").value = "";
+thoughtBox.value = "";
+wordCount.textContent = "0 / 200 words";
   }
 
   sendButton.disabled = false;
@@ -319,6 +326,11 @@ sendButton.addEventListener("click", async function () {
 }
   
 loadThoughts();
+  document.getElementById("dismiss-success").addEventListener("click", function () {
+  const successNote = document.getElementById("thought-success");
+  successNote.classList.remove("show");
+  successNote.hidden = true;
+});
 </script>
 
 </body>
