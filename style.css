@@ -312,3 +312,14 @@ nav {
     }
 
 }
+/* Reduce space around the hero and photograph */
+
+.hero {
+    padding-top: 25px;
+    padding-bottom: 25px;
+}
+
+.featured-photo {
+    margin-top: 0;
+    margin-bottom: 40px;
+}
