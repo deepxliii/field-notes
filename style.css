@@ -1016,3 +1016,10 @@ nav {
   .doodle-5 { left: 5px; top: 780px; width: 45px; }
   .doodle-6 { right: 5px; top: 950px; width: 55px; }
 }
+.mail-illustration {
+  width: 90px;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 20px auto 35px;
+}
