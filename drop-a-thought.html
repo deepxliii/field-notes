@@ -37,8 +37,64 @@
       who happen to stumble upon them.
     </p>
 
+    <section class="thought-form">
+
+      <label for="nickname">Call yourself something</label>
+      <input
+        type="text"
+        id="nickname"
+        placeholder="A nickname, not necessarily your name..."
+        maxlength="30"
+      >
+
+      <label for="thought">What's on your mind?</label>
+      <textarea
+        id="thought"
+        placeholder="Put it into words. Or attempt to."
+        rows="8"
+      ></textarea>
+
+      <div class="word-count" id="word-count">
+        0 / 200 words
+      </div>
+
+      <button type="button" id="thought-button">
+        Send into the universe ↗
+      </button>
+
+    </section>
+
+    <section class="thought-feed">
+
+      <div class="feed-heading">
+        <h2>Things left by other minds</h2>
+      </div>
+
+      <p class="feed-placeholder">
+        It's a little quiet out here. For now.
+      </p>
+
+    </section>
+
   </main>
+
+  <script>
+    const thoughtBox = document.getElementById("thought");
+    const wordCount = document.getElementById("word-count");
+
+    thoughtBox.addEventListener("input", function () {
+      const words = thoughtBox.value.trim().split(/\s+/).filter(Boolean);
+      const count = thoughtBox.value.trim() === "" ? 0 : words.length;
+
+      wordCount.textContent = count + " / 200 words";
+
+      if (count > 200) {
+        wordCount.style.color = "#d98c8c";
+      } else {
+        wordCount.style.color = "";
+      }
+    });
+  </script>
 
 </body>
 </html>
-
