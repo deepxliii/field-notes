@@ -79,23 +79,26 @@
 
   </main>
 
-  <script>
-    const thoughtBox = document.getElementById("thought");
-    const wordCount = document.getElementById("word-count");
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
 
-    thoughtBox.addEventListener("input", function () {
-      const words = thoughtBox.value.trim().split(/\s+/).filter(Boolean);
-      const count = thoughtBox.value.trim() === "" ? 0 : words.length;
+<script>
+  const thoughtBox = document.getElementById("thought");
+  const wordCount = document.getElementById("word-count");
 
-      wordCount.textContent = count + " / 200 words";
+  thoughtBox.addEventListener("input", function () {
+    const words = thoughtBox.value.trim().split(/\s+/).filter(Boolean);
+    const count = thoughtBox.value.trim() === "" ? 0 : words.length;
 
-      if (count > 200) {
-        wordCount.style.color = "#d98c8c";
-      } else {
-        wordCount.style.color = "";
-      }
-    });
-  </script>
+    wordCount.textContent = count + " / 200 words";
+
+    if (count > 200) {
+      wordCount.style.color = "#d98c8c";
+    } else {
+      wordCount.style.color = "";
+    }
+  });
+</script>
 
 </body>
 </html>
