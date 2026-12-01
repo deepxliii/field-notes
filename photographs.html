@@ -79,6 +79,28 @@
 
   </main>
 
+<script>
+  const filters = document.querySelectorAll('.astro-filter');
+  const photos = document.querySelectorAll('.astro-card');
+
+  filters.forEach(filter => {
+    filter.addEventListener('click', () => {
+      filters.forEach(button => button.classList.remove('active'));
+      filter.classList.add('active');
+
+      const category = filter.dataset.filter;
+
+      photos.forEach(photo => {
+        if (category === 'all' || photo.dataset.category === category) {
+          photo.style.display = '';
+        } else {
+          photo.style.display = 'none';
+        }
+      });
+    });
+  });
+</script>
+
 </body>
 </html>
 
