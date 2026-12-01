@@ -965,7 +965,7 @@ nav {
 
 .about-layout {
   display: grid;
-  grid-template-columns: 300px 1fr;
+  grid-template-columns: 200px 1fr;
   gap: 55px;
   align-items: start;
   max-width: 1000px;
