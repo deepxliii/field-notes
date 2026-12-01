@@ -1340,3 +1340,48 @@ body .field-note-back {
     gap: 25px;
   }
 }
+/* Journal listening corner */
+.listening-corner {
+  max-width: 720px;
+  margin: 90px auto 70px;
+  padding: 0 20px;
+}
+
+.listening-corner h2 {
+  font-weight: 400;
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+  margin-bottom: 18px;
+}
+
+.listening-corner p {
+  opacity: 0.65;
+  line-height: 1.8;
+  font-size: 0.9rem;
+  margin-bottom: 30px;
+}
+
+.music-video {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.music-video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+@media (max-width: 600px) {
+  .listening-corner {
+    margin: 60px auto;
+  }
+
+  .listening-corner h2 {
+    font-size: 1.25rem;
+  }
+}
