@@ -1263,3 +1263,80 @@ nav {
     flex-wrap: wrap;
   }
 }
+/* Field note refinements */
+
+body .field-note {
+  max-width: 1100px;
+  margin: 90px auto;
+}
+
+body .field-note-header {
+  margin-bottom: 55px;
+}
+
+body .field-note-header .eyebrow {
+  letter-spacing: 0.2em;
+  font-size: 0.7rem;
+}
+
+body .field-note-header h1 {
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+
+body .field-note-header p {
+  font-size: 0.95rem;
+}
+
+body .field-note-image {
+  margin: 55px 0 70px;
+}
+
+body .field-note-content {
+  max-width: 620px;
+  margin: 80px auto;
+  line-height: 2;
+  font-size: 0.96rem;
+}
+
+body .field-note-content p {
+  margin-bottom: 32px;
+}
+
+body .field-note-details {
+  gap: 40px;
+  padding: 35px 0;
+  margin: 60px 0;
+}
+
+body .note-detail {
+  letter-spacing: 0.02em;
+}
+
+body .note-detail span {
+  letter-spacing: 0.16em;
+  font-size: 0.68rem;
+}
+
+body .field-note-back {
+  letter-spacing: 0.03em;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 600px) {
+  body .field-note {
+    margin: 55px auto;
+  }
+
+  body .field-note-image {
+    margin: 35px 0 50px;
+  }
+
+  body .field-note-content {
+    margin: 55px auto;
+  }
+
+  body .field-note-details {
+    gap: 25px;
+  }
+}
